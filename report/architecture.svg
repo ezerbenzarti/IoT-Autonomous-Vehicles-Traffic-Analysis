@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="660" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5a6475"/></marker>
+    <style>
+      .l{fill:#2f62ae;font-weight:600;font-size:10.5px;letter-spacing:.5px;text-anchor:middle}
+      .b{fill:#f3f5f9;stroke:#9aa6b8;stroke-width:1}
+      .k{fill:#e4ecf8;stroke:#2f62ae;stroke-width:1.2}
+      .w{fill:#fdf0dc;stroke:#c98a1a;stroke-width:1.2}
+      .t{fill:#1c2433;text-anchor:middle}
+      .s{fill:#5a6475;text-anchor:middle;font-size:9.5px}
+      .ln{stroke:#5a6475;stroke-width:1.2;fill:none;marker-end:url(#ar)}
+    </style>
+  </defs>
+  <text x="80" y="16" class="l">1. CAPTEURS</text>
+  <text x="240" y="16" class="l">2. EDGE</text>
+  <text x="390" y="16" class="l">3. TRANSPORT</text>
+  <text x="530" y="16" class="l">4. PLATEFORME</text>
+  <text x="660" y="16" class="l">5. SERVICES</text>
+
+  <rect x="10" y="28" width="140" height="44" rx="6" class="b"/><text x="80" y="46" class="t">Véhicule connecté / AV</text><text x="80" y="61" class="s">LiDAR, radar, caméra, GPS, IMU</text>
+  <rect x="10" y="84" width="140" height="44" rx="6" class="b"/><text x="80" y="102" class="t">Boucles de comptage</text><text x="80" y="117" class="s">débit, occupation, vitesse /min</text>
+  <rect x="10" y="140" width="140" height="44" rx="6" class="b"/><text x="80" y="158" class="t">Caméras de trafic</text><text x="80" y="173" class="s">comptage, files, incidents</text>
+  <rect x="10" y="196" width="140" height="44" rx="6" class="b"/><text x="80" y="214" class="t">Feux connectés (RSU)</text><text x="80" y="229" class="s">phase, temps de vert, V2I</text>
+  <rect x="10" y="252" width="140" height="44" rx="6" class="b"/><text x="80" y="270" class="t">Station météo</text><text x="80" y="285" class="s">pluie, visibilité</text>
+
+  <rect x="180" y="50" width="120" height="70" rx="6" class="w"/><text x="240" y="72" class="t">Passerelle embarquée</text><text x="240" y="87" class="s">alertes TTC &lt; 2 s,</text><text x="240" y="100" class="s">freinage brusque (local)</text><text x="240" y="113" class="s">résumés / minute</text>
+  <rect x="180" y="160" width="120" height="70" rx="6" class="w"/><text x="240" y="182" class="t">Passerelle carrefour</text><text x="240" y="197" class="s">agrégation 1 min,</text><text x="240" y="210" class="s">contrôle adaptatif</text><text x="240" y="223" class="s">des feux</text>
+
+  <rect x="330" y="105" width="120" height="80" rx="6" class="k"/><text x="390" y="128" class="t">Broker MQTT</text><text x="390" y="144" class="s">city/loop/+/measure</text><text x="390" y="157" class="s">city/av/+/telemetry</text><text x="390" y="170" class="s">city/av/+/alert …</text>
+
+  <rect x="475" y="40" width="110" height="52" rx="6" class="k"/><text x="530" y="60" class="t">Ingestion</text><text x="530" y="75" class="s">contrôle qualité</text><text x="530" y="86" class="s">(capteurs bloqués)</text>
+  <rect x="475" y="112" width="110" height="52" rx="6" class="k"/><text x="530" y="132" class="t">Stockage</text><text x="530" y="147" class="s">séries temporelles</text><text x="530" y="158" class="s">(Parquet)</text>
+  <rect x="475" y="184" width="110" height="64" rx="6" class="k"/><text x="530" y="202" class="t">Analyse / ML</text><text x="530" y="217" class="s">prévision 15 min,</text><text x="530" y="229" class="s">détection d'incidents,</text><text x="530" y="241" class="s">profils de conduite</text>
+
+  <rect x="610" y="40" width="100" height="52" rx="6" class="b"/><text x="660" y="62" class="t">Tableau de bord</text><text x="660" y="77" class="s">supervision</text>
+  <rect x="610" y="112" width="100" height="52" rx="6" class="b"/><text x="660" y="134" class="t">Alertes V2X</text><text x="660" y="149" class="s">incident, bouchon</text>
+  <rect x="610" y="184" width="100" height="52" rx="6" class="b"/><text x="660" y="206" class="t">Plans de feux</text><text x="660" y="221" class="s">et d'itinéraires</text>
+
+  <path d="M150 50 H178" class="ln"/><path d="M150 106 C165 106, 165 190, 178 190" class="ln"/><path d="M150 162 C165 162, 165 195, 178 195" class="ln"/><path d="M150 218 H178" class="ln"/>
+  <path d="M150 274 C300 300, 360 250, 380 187" class="ln"/>
+  <path d="M300 85 C315 85, 315 130, 328 130" class="ln"/><path d="M300 195 C315 195, 315 160, 328 160" class="ln"/>
+  <path d="M450 130 C462 130, 462 66, 473 66" class="ln"/><path d="M530 92 V110" class="ln"/><path d="M530 164 V182" class="ln"/>
+  <path d="M585 66 H608" class="ln"/><path d="M585 216 C597 216, 597 140, 608 140" class="ln"/><path d="M585 230 H608" class="ln"/>
+  <path d="M610 225 C450 320, 300 300, 240 232" class="ln" stroke-dasharray="4 3"/>
+  <text x="430" y="300" class="s">commande des feux (boucle de rétroaction)</text>
+</svg>

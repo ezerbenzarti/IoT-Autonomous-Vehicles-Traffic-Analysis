@@ -1,0 +1,10 @@
+numpy
+pandas
+pyarrow
+scikit-learn
+matplotlib
+seaborn
+streamlit
+jupyter
+nbconvert
+nbformat

@@ -1,0 +1,366 @@
+{
+  "quality": {
+    "missing_share": 0.005022631448412698,
+    "stuck_share": 0.0033032614087301587,
+    "stuck_precision": 1.0,
+    "stuck_recall": 0.9751290473955889
+  },
+  "eda": {
+    "peak_speed_dry": 27.77286416973917,
+    "peak_speed_rain": 20.49885128749025,
+    "night_speed": 34.09236230337635,
+    "pm_peak_speed": 24.359497310702956
+  },
+  "forecast": {
+    "Test (tout)": {
+      "Persistance": {
+        "MAE": 0.9775538510412103,
+        "RMSE": 1.6208725315518355,
+        "MAPE": 3.5537689905656173
+      },
+      "Profil historique": {
+        "MAE": 1.8855259959826627,
+        "RMSE": 2.5640242808888534,
+        "MAPE": 7.2111696849982
+      },
+      "Gradient boosting": {
+        "MAE": 0.736892380797778,
+        "RMSE": 1.1722886976694102,
+        "MAPE": 2.818957485659332
+      }
+    },
+    "Test, heures de pointe": {
+      "Persistance": {
+        "MAE": 2.136602401505818,
+        "RMSE": 3.7961409616815533,
+        "MAPE": 10.533585124950347
+      },
+      "Profil historique": {
+        "MAE": 2.68103171640395,
+        "RMSE": 4.283173268892809,
+        "MAPE": 17.62378957108839
+      },
+      "Gradient boosting": {
+        "MAE": 1.437039294894761,
+        "RMSE": 2.5274768866666277,
+        "MAPE": 7.868337151455263
+      }
+    },
+    "Test, pendant un incident": {
+      "Persistance": {
+        "MAE": 4.956225165562914,
+        "RMSE": 9.779534212015085,
+        "MAPE": 78.05511669027109
+      },
+      "Profil historique": {
+        "MAE": 11.141589403973509,
+        "RMSE": 16.35545421570166,
+        "MAPE": 305.43053960822704
+      },
+      "Gradient boosting": {
+        "MAE": 5.515154067838113,
+        "RMSE": 9.216221343872677,
+        "MAPE": 145.95518525290103
+      }
+    },
+    "Validation": {
+      "Persistance": {
+        "MAE": 0.9576298469660021,
+        "RMSE": 1.5243101194835278,
+        "MAPE": 3.148006106590863
+      },
+      "Profil historique": {
+        "MAE": 1.0754867914907387,
+        "RMSE": 1.6408641905013843,
+        "MAPE": 3.6156455950130875
+      },
+      "Gradient boosting": {
+        "MAE": 0.6949578471336986,
+        "RMSE": 1.130227031967599,
+        "MAPE": 2.4234597691030437
+      }
+    }
+  },
+  "incident_detection": {
+    "n_incidents": 100,
+    "n_impactful": 32,
+    "tuning_val": [
+      {
+        "détecteur": "Règle résidus",
+        "paramètre": 2.5,
+        "détectés_tous": "8/20",
+        "taux_tous": 0.4,
+        "détectés_impactants": "6/6",
+        "taux_impactants": 1.0,
+        "délai_médian_min": 7.5,
+        "fausses_alarmes_par_jour": 0.25
+      },
+      {
+        "détecteur": "Règle résidus",
+        "paramètre": 3.0,
+        "détectés_tous": "8/20",
+        "taux_tous": 0.4,
+        "détectés_impactants": "6/6",
+        "taux_impactants": 1.0,
+        "délai_médian_min": 7.5,
+        "fausses_alarmes_par_jour": 0.25
+      },
+      {
+        "détecteur": "Règle résidus",
+        "paramètre": 3.5,
+        "détectés_tous": "7/20",
+        "taux_tous": 0.35,
+        "détectés_impactants": "5/6",
+        "taux_impactants": 0.8333333333333334,
+        "délai_médian_min": 9.0,
+        "fausses_alarmes_par_jour": 0.25
+      },
+      {
+        "détecteur": "Règle résidus",
+        "paramètre": 4.0,
+        "détectés_tous": "7/20",
+        "taux_tous": 0.35,
+        "détectés_impactants": "5/6",
+        "taux_impactants": 0.8333333333333334,
+        "délai_médian_min": 9.0,
+        "fausses_alarmes_par_jour": 0.25
+      },
+      {
+        "détecteur": "Règle résidus",
+        "paramètre": 4.5,
+        "détectés_tous": "7/20",
+        "taux_tous": 0.35,
+        "détectés_impactants": "5/6",
+        "taux_impactants": 0.8333333333333334,
+        "délai_médian_min": 9.0,
+        "fausses_alarmes_par_jour": 0.25
+      },
+      {
+        "détecteur": "Isolation Forest",
+        "paramètre": 0.995,
+        "détectés_tous": "6/20",
+        "taux_tous": 0.3,
+        "détectés_impactants": "5/6",
+        "taux_impactants": 0.8333333333333334,
+        "délai_médian_min": 6.0,
+        "fausses_alarmes_par_jour": 6.5
+      },
+      {
+        "détecteur": "Isolation Forest",
+        "paramètre": 0.998,
+        "détectés_tous": "4/20",
+        "taux_tous": 0.2,
+        "détectés_impactants": "4/6",
+        "taux_impactants": 0.6666666666666666,
+        "délai_médian_min": 8.5,
+        "fausses_alarmes_par_jour": 3.25
+      },
+      {
+        "détecteur": "Isolation Forest",
+        "paramètre": 0.999,
+        "détectés_tous": "4/20",
+        "taux_tous": 0.2,
+        "détectés_impactants": "4/6",
+        "taux_impactants": 0.6666666666666666,
+        "délai_médian_min": 8.5,
+        "fausses_alarmes_par_jour": 2.5
+      },
+      {
+        "détecteur": "Isolation Forest",
+        "paramètre": 0.9995,
+        "détectés_tous": "4/20",
+        "taux_tous": 0.2,
+        "détectés_impactants": "4/6",
+        "taux_impactants": 0.6666666666666666,
+        "délai_médian_min": 10.0,
+        "fausses_alarmes_par_jour": 1.25
+      }
+    ],
+    "test": {
+      "Règle résidus (k = 2.5)": {
+        "détectés_tous": "5/8",
+        "taux_tous": 0.625,
+        "détectés_impactants": "5/5",
+        "taux_impactants": 1.0,
+        "délai_médian_min": 5.0,
+        "fausses_alarmes_par_jour": 1.5
+      },
+      "Isolation Forest (q = 0.9995)": {
+        "détectés_tous": "4/8",
+        "taux_tous": 0.5,
+        "détectés_impactants": "4/5",
+        "taux_impactants": 0.8,
+        "délai_médian_min": 5.5,
+        "fausses_alarmes_par_jour": 1.0
+      }
+    }
+  },
+  "av": [
+    {
+      "av_share": 0.0,
+      "mean_speed_kmh": 15.94522489529679,
+      "speed_std_kmh": 14.960692433100155,
+      "stopped_share": 0.3153202160493827,
+      "harsh_brakes_per_veh_h": 0.9036144578313254,
+      "ttc_below_2s_share": 0.00441358024691358,
+      "flow_veh_h": 849.852028979553
+    },
+    {
+      "av_share": 0.1,
+      "mean_speed_kmh": 16.86131317577238,
+      "speed_std_kmh": 14.822858926869268,
+      "stopped_share": 0.2671990740740741,
+      "harsh_brakes_per_veh_h": 0.7506950880444855,
+      "ttc_below_2s_share": 0.0035918209876543206,
+      "flow_veh_h": 898.678243717025
+    },
+    {
+      "av_share": 0.25,
+      "mean_speed_kmh": 18.166534684925168,
+      "speed_std_kmh": 16.04492045697707,
+      "stopped_share": 0.2962808641975309,
+      "harsh_brakes_per_veh_h": 0.44485634847080635,
+      "ttc_below_2s_share": 0.0017785493827160495,
+      "flow_veh_h": 968.2399622180416
+    },
+    {
+      "av_share": 0.5,
+      "mean_speed_kmh": 22.006629216472692,
+      "speed_std_kmh": 14.927197769008373,
+      "stopped_share": 0.17826774691358024,
+      "harsh_brakes_per_veh_h": 0.15291936978683965,
+      "ttc_below_2s_share": 0.0005864197530864199,
+      "flow_veh_h": 1172.9242083583342
+    },
+    {
+      "av_share": 0.75,
+      "mean_speed_kmh": 27.240403988883703,
+      "speed_std_kmh": 11.125150441334311,
+      "stopped_share": 0.04890046296296296,
+      "harsh_brakes_per_veh_h": 0.013901760889712698,
+      "ttc_below_2s_share": 2.700617283950617e-05,
+      "flow_veh_h": 1451.883494285605
+    },
+    {
+      "av_share": 1.0,
+      "mean_speed_kmh": 33.46952767209589,
+      "speed_std_kmh": 0.002009076332392883,
+      "stopped_share": 0.0,
+      "harsh_brakes_per_veh_h": 0.0,
+      "ttc_below_2s_share": 0.0,
+      "flow_veh_h": 1783.8790291892758
+    }
+  ],
+  "clustering": {
+    "silhouette": {
+      "2": 0.3915697844758757,
+      "3": 0.39113106699342565,
+      "4": 0.30508395072853517,
+      "5": 0.3103388124793497,
+      "6": 0.3027392573490609
+    },
+    "ari": 0.9867466440974382,
+    "crosstab": {
+      "aggressive": {
+        "0": 0,
+        "1": 107,
+        "2": 1
+      },
+      "cautious": {
+        "0": 114,
+        "1": 0,
+        "2": 0
+      },
+      "normal": {
+        "0": 0,
+        "1": 1,
+        "2": 257
+      }
+    },
+    "profiles": {
+      "mean_speed": {
+        "0": 4.414,
+        "1": 4.478,
+        "2": 4.431
+      },
+      "speed_p90": {
+        "0": 10.659,
+        "1": 11.214,
+        "2": 11.014
+      },
+      "acc_std": {
+        "0": 0.538,
+        "1": 0.829,
+        "2": 0.673
+      },
+      "max_acc": {
+        "0": 0.986,
+        "1": 1.6,
+        "2": 1.252
+      },
+      "harsh_brake_rate": {
+        "0": 0.0,
+        "1": 0.005,
+        "2": 0.001
+      },
+      "median_headway_s": {
+        "0": 4.605,
+        "1": 1.896,
+        "2": 3.006
+      },
+      "min_ttc": {
+        "0": 2.337,
+        "1": 1.451,
+        "2": 1.706
+      }
+    },
+    "n_drivers": 480
+  },
+  "signals": [
+    {
+      "controller": "Adaptatif (capteurs)",
+      "delay": 38.42847614553684,
+      "delay_sd": 10.027607709479316,
+      "q_ns": 40.8,
+      "q_ew": 33.8
+    },
+    {
+      "controller": "Fixe 50/50",
+      "delay": 256.3108053335152,
+      "delay_sd": 26.449081421821944,
+      "q_ns": 230.9,
+      "q_ew": 13.8
+    },
+    {
+      "controller": "Fixe optimisé (Webster)",
+      "delay": 58.423065331767724,
+      "delay_sd": 16.343779232616573,
+      "q_ns": 76.5,
+      "q_ew": 21.4
+    }
+  ],
+  "sim": {
+    "macro_sim_seconds": 11.0,
+    "loop_messages": 3225600,
+    "loop_ingest_seconds": 190.8,
+    "n_segments": 80,
+    "n_incidents": 100,
+    "rain_days": 6,
+    "fault_counts": {
+      "ok": 3198966,
+      "missing": 15979,
+      "stuck": 10655
+    },
+    "edge": {
+      "telemetry_messages": 96000,
+      "alerts": 189,
+      "summaries": 20,
+      "raw_bytes": 8860562,
+      "edge_summary_bytes": 2535,
+      "alert_bytes": 11350,
+      "upstream_bytes": 13885,
+      "bandwidth_reduction": 638.1
+    },
+    "webster_split_ns": 0.62
+  }
+}

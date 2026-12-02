@@ -1,0 +1,24 @@
+{
+  "macro_sim_seconds": 11.0,
+  "loop_messages": 3225600,
+  "loop_ingest_seconds": 190.8,
+  "n_segments": 80,
+  "n_incidents": 100,
+  "rain_days": 6,
+  "fault_counts": {
+    "ok": 3198966,
+    "missing": 15979,
+    "stuck": 10655
+  },
+  "edge": {
+    "telemetry_messages": 96000,
+    "alerts": 189,
+    "summaries": 20,
+    "raw_bytes": 8860562,
+    "edge_summary_bytes": 2535,
+    "alert_bytes": 11350,
+    "upstream_bytes": 13885,
+    "bandwidth_reduction": 638.1
+  },
+  "webster_split_ns": 0.62
+}

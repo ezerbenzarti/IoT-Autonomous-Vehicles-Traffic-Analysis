@@ -1,0 +1,200 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><title>Véhicules autonomes et analyse de trafic</title><style>
+@page { size: A4; margin: 20mm 19mm; }
+:root { --ink:#1c2433; --muted:#5a6475; --accent:#2f62ae; --line:#d9dee7; --soft:#f3f5f9; }
+html { font-size: 10.5pt; } body { font-family: Cambria, Georgia, serif; color: var(--ink); line-height: 1.5; margin: 0; }
+h1,h2,h3,th,.caption,.kpi,.cover { font-family: "Segoe UI", Calibri, Arial, sans-serif; }
+h2 { font-size: 14pt; color: var(--accent); margin: 18pt 0 6pt; border-bottom: 1px solid var(--line); padding-bottom: 3pt; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 7pt; text-align: justify; } ul,ol { margin: 0 0 8pt 16pt; padding: 0; } li { margin-bottom: 3pt; }
+code { font-family: Consolas, monospace; font-size: 9pt; background: var(--soft); padding: 0 2pt; border-radius: 2pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; font-size: 9.3pt; break-inside: avoid; }
+th { background: var(--soft); text-align: left; font-weight: 600; } th,td { border: 1px solid var(--line); padding: 3.5pt 6pt; vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; } tr.best td { font-weight: 700; }
+figure { margin: 6pt 0 10pt; break-inside: avoid; text-align: center; } figure img, figure svg { max-width: 100%; }
+.caption { font-size: 8.5pt; color: var(--muted); margin-top: 3pt; text-align: center; }
+.cover { height: 245mm; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+.cover .kicker { font-size: 10pt; letter-spacing: 1.5pt; color: var(--accent); font-weight: 600; text-transform: uppercase; }
+.cover h1 { font-size: 28pt; line-height: 1.15; margin: 10pt 0; } .cover .sub { font-size: 13pt; color: var(--muted); margin-bottom: 30pt; }
+.cover table { width: auto; } .cover td { border: none; padding: 2pt 14pt 2pt 0; } .cover td:first-child { color: var(--muted); }
+.kpis { display: flex; gap: 8pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.kpi { flex: 1; border: 1px solid var(--line); border-radius: 5pt; padding: 7pt 9pt; }
+.kpi b { display: block; font-size: 16pt; color: var(--accent); } .kpi span { font-size: 8.5pt; color: var(--muted); }
+.note { border-left: 3pt solid var(--accent); background: var(--soft); padding: 6pt 9pt; margin: 6pt 0 9pt; font-size: 9.5pt; break-inside: avoid; }
+.toc ol { list-style: none; margin-left: 0; } .toc li { border-bottom: 1px dotted var(--line); padding: 2pt 0; }
+.pb { break-before: page; }
+</style></head><body>
+<section class="cover">
+  <div class="kicker">Master DSSD · Internet des objets</div>
+  <h1>Véhicules autonomes et analyse de trafic</h1>
+  <div class="sub">Capteurs, simulation du trafic, chaîne de données IoT et analyses : prévision, détection d'incidents, impact des véhicules autonomes</div>
+  <table><tr><td>Étudiant</td><td>Ezer Benzarti</td></tr><tr><td>Projet</td><td>n° 5 de la liste des projets IoT</td></tr>
+  <tr><td>Établissement</td><td>ESEN, Université de la Manouba</td></tr><tr><td>Date</td><td>2 décembre 2026</td></tr></table>
+</section>
+
+<section class="toc"><h2>Sommaire</h2><ol>
+<li>1. Contexte et objectifs</li><li>2. Capteurs et cas d'usage</li><li>3. Architecture IoT</li><li>4. Simulation du trafic</li>
+<li>5. Qualité des données capteurs</li><li>6. Analyse exploratoire</li><li>7. Prévision de la vitesse à 15 minutes</li>
+<li>8. Détection automatique d'incidents</li><li>9. Impact des véhicules autonomes</li><li>10. Profils de conduite</li>
+<li>11. Feux adaptatifs</li><li>12. Applicabilité : impact, passage à l'échelle, potentiel</li><li>13. Limites et perspectives</li><li>Annexe : organisation du code</li></ol></section>
+
+<h2>1. Contexte et objectifs</h2>
+<p>Les véhicules autonomes et connectés transforment la circulation urbaine en capteurs mobiles : chacun mesure en permanence sa vitesse, son accélération et la distance aux autres véhicules. Couplées aux capteurs fixes de la ville (boucles de comptage, caméras, feux connectés), ces données permettent de suivre le trafic en temps réel, d'anticiper la congestion, de détecter les accidents et d'adapter les feux.</p>
+<p>Le projet construit une chaîne complète, des capteurs aux décisions : un simulateur de trafic qui produit des données de capteurs réalistes, une architecture IoT inspirée de MQTT avec traitement en périphérie (<i>edge</i>), puis cinq analyses : qualité des données, prévision de la vitesse, détection d'incidents, impact des véhicules autonomes sur les ondes de congestion, profils de conduite et commande adaptative des feux. Faute de données réelles accessibles, toutes les données sont simulées ; l'avantage est de connaître la <b>vérité terrain</b> (incidents, pannes de capteurs, style de chaque conducteur), ce qui permet d'évaluer objectivement chaque méthode.</p>
+<div class="kpis">
+<div class="kpi"><b>3 225 600</b><span>messages de boucles de comptage (28 jours, 80 tronçons)</span></div>
+<div class="kpi"><b>100</b><span>incidents injectés (vérité terrain)</span></div>
+<div class="kpi"><b>96 000</b><span>messages de télémétrie véhicule (1 Hz)</span></div>
+<div class="kpi"><b>× 638</b><span>réduction de bande passante par l'edge</span></div>
+</div>
+
+<h2>2. Capteurs et cas d'usage</h2>
+<p>Un véhicule autonome combine des capteurs de perception (LiDAR, radar, caméras), de localisation (GPS, centrale inertielle) et l'état interne du véhicule (bus CAN). L'infrastructure ajoute des capteurs fixes et des unités de bord de route qui communiquent avec les véhicules (V2I). Le tableau 1 résume leur rôle dans le projet.</p>
+<table><tr><th>Capteur</th><th>Emplacement</th><th>Mesure</th><th>Fréquence</th><th>Usage dans le projet</th><th>Limites</th></tr><tr><td>LiDAR</td><td>véhicule</td><td>nuage de points 3D, distance aux obstacles</td><td>10–20 Hz</td><td>perception, distance au véhicule précédent</td><td>coût, pluie et brouillard</td></tr><tr><td>Radar</td><td>véhicule</td><td>distance et vitesse relative</td><td>20 Hz</td><td>temps à collision (TTC), régulateur adaptatif</td><td>faible résolution latérale</td></tr><tr><td>Caméra</td><td>véhicule / carrefour</td><td>images</td><td>30 Hz</td><td>lecture des feux, comptage, files</td><td>éclairage, vie privée</td></tr><tr><td>GPS + IMU</td><td>véhicule</td><td>position, vitesse, accélération</td><td>1–100 Hz</td><td>télémétrie, freinages brusques</td><td>précision GPS en ville (≈ 3–5 m)</td></tr><tr><td>Bus CAN</td><td>véhicule</td><td>vitesse roue, freinage, direction</td><td>10–100 Hz</td><td>style de conduite</td><td>accès constructeur</td></tr><tr><td>Boucle inductive</td><td>chaussée</td><td>comptage, occupation, vitesse</td><td>1 / min</td><td>état du réseau, prévision, incidents</td><td>pannes, valeurs figées</td></tr><tr><td>Unité de bord de route (RSU)</td><td>carrefour</td><td>phase des feux, messages V2X</td><td>événementiel</td><td>feux adaptatifs, alertes</td><td>couverture</td></tr><tr><td>Station météo</td><td>réseau</td><td>pluie, visibilité</td><td>1 / 10 min</td><td>contexte des analyses</td><td>localisation</td></tr></table><div class='caption'>Tableau 1. Capteurs du système. Sont simulés dans ce projet : les boucles, le GPS/IMU, le radar (distance et TTC), les feux et la météo.</div>
+<p><b>Cas d'usage retenus :</b></p>
+<ul>
+<li><b>Supervision du réseau</b> en temps réel (vitesse, occupation, files) pour un centre de gestion du trafic.</li>
+<li><b>Prévision de la congestion à 15 minutes</b> pour informer les conducteurs et les véhicules autonomes (guidage, choix d'itinéraire).</li>
+<li><b>Détection automatique d'incidents</b> pour déclencher plus vite les secours et l'information des usagers.</li>
+<li><b>Sécurité</b> : alertes embarquées quand le temps à collision passe sous 2 secondes, analyse des freinages brusques et des styles de conduite (assurance, flottes).</li>
+<li><b>Fluidification</b> : mesure de l'effet des véhicules autonomes sur les « bouchons fantômes » et commande adaptative des feux.</li>
+</ul>
+
+<h2>3. Architecture IoT</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="660" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5a6475"/></marker>
+    <style>
+      .l{fill:#2f62ae;font-weight:600;font-size:10.5px;letter-spacing:.5px;text-anchor:middle}
+      .b{fill:#f3f5f9;stroke:#9aa6b8;stroke-width:1}
+      .k{fill:#e4ecf8;stroke:#2f62ae;stroke-width:1.2}
+      .w{fill:#fdf0dc;stroke:#c98a1a;stroke-width:1.2}
+      .t{fill:#1c2433;text-anchor:middle}
+      .s{fill:#5a6475;text-anchor:middle;font-size:9.5px}
+      .ln{stroke:#5a6475;stroke-width:1.2;fill:none;marker-end:url(#ar)}
+    </style>
+  </defs>
+  <text x="80" y="16" class="l">1. CAPTEURS</text>
+  <text x="240" y="16" class="l">2. EDGE</text>
+  <text x="390" y="16" class="l">3. TRANSPORT</text>
+  <text x="530" y="16" class="l">4. PLATEFORME</text>
+  <text x="660" y="16" class="l">5. SERVICES</text>
+
+  <rect x="10" y="28" width="140" height="44" rx="6" class="b"/><text x="80" y="46" class="t">Véhicule connecté / AV</text><text x="80" y="61" class="s">LiDAR, radar, caméra, GPS, IMU</text>
+  <rect x="10" y="84" width="140" height="44" rx="6" class="b"/><text x="80" y="102" class="t">Boucles de comptage</text><text x="80" y="117" class="s">débit, occupation, vitesse /min</text>
+  <rect x="10" y="140" width="140" height="44" rx="6" class="b"/><text x="80" y="158" class="t">Caméras de trafic</text><text x="80" y="173" class="s">comptage, files, incidents</text>
+  <rect x="10" y="196" width="140" height="44" rx="6" class="b"/><text x="80" y="214" class="t">Feux connectés (RSU)</text><text x="80" y="229" class="s">phase, temps de vert, V2I</text>
+  <rect x="10" y="252" width="140" height="44" rx="6" class="b"/><text x="80" y="270" class="t">Station météo</text><text x="80" y="285" class="s">pluie, visibilité</text>
+
+  <rect x="180" y="50" width="120" height="70" rx="6" class="w"/><text x="240" y="72" class="t">Passerelle embarquée</text><text x="240" y="87" class="s">alertes TTC &lt; 2 s,</text><text x="240" y="100" class="s">freinage brusque (local)</text><text x="240" y="113" class="s">résumés / minute</text>
+  <rect x="180" y="160" width="120" height="70" rx="6" class="w"/><text x="240" y="182" class="t">Passerelle carrefour</text><text x="240" y="197" class="s">agrégation 1 min,</text><text x="240" y="210" class="s">contrôle adaptatif</text><text x="240" y="223" class="s">des feux</text>
+
+  <rect x="330" y="105" width="120" height="80" rx="6" class="k"/><text x="390" y="128" class="t">Broker MQTT</text><text x="390" y="144" class="s">city/loop/+/measure</text><text x="390" y="157" class="s">city/av/+/telemetry</text><text x="390" y="170" class="s">city/av/+/alert …</text>
+
+  <rect x="475" y="40" width="110" height="52" rx="6" class="k"/><text x="530" y="60" class="t">Ingestion</text><text x="530" y="75" class="s">contrôle qualité</text><text x="530" y="86" class="s">(capteurs bloqués)</text>
+  <rect x="475" y="112" width="110" height="52" rx="6" class="k"/><text x="530" y="132" class="t">Stockage</text><text x="530" y="147" class="s">séries temporelles</text><text x="530" y="158" class="s">(Parquet)</text>
+  <rect x="475" y="184" width="110" height="64" rx="6" class="k"/><text x="530" y="202" class="t">Analyse / ML</text><text x="530" y="217" class="s">prévision 15 min,</text><text x="530" y="229" class="s">détection d'incidents,</text><text x="530" y="241" class="s">profils de conduite</text>
+
+  <rect x="610" y="40" width="100" height="52" rx="6" class="b"/><text x="660" y="62" class="t">Tableau de bord</text><text x="660" y="77" class="s">supervision</text>
+  <rect x="610" y="112" width="100" height="52" rx="6" class="b"/><text x="660" y="134" class="t">Alertes V2X</text><text x="660" y="149" class="s">incident, bouchon</text>
+  <rect x="610" y="184" width="100" height="52" rx="6" class="b"/><text x="660" y="206" class="t">Plans de feux</text><text x="660" y="221" class="s">et d'itinéraires</text>
+
+  <path d="M150 50 H178" class="ln"/><path d="M150 106 C165 106, 165 190, 178 190" class="ln"/><path d="M150 162 C165 162, 165 195, 178 195" class="ln"/><path d="M150 218 H178" class="ln"/>
+  <path d="M150 274 C300 300, 360 250, 380 187" class="ln"/>
+  <path d="M300 85 C315 85, 315 130, 328 130" class="ln"/><path d="M300 195 C315 195, 315 160, 328 160" class="ln"/>
+  <path d="M450 130 C462 130, 462 66, 473 66" class="ln"/><path d="M530 92 V110" class="ln"/><path d="M530 164 V182" class="ln"/>
+  <path d="M585 66 H608" class="ln"/><path d="M585 216 C597 216, 597 140, 608 140" class="ln"/><path d="M585 230 H608" class="ln"/>
+  <path d="M610 225 C450 320, 300 300, 240 232" class="ln" stroke-dasharray="4 3"/>
+  <text x="430" y="300" class="s">commande des feux (boucle de rétroaction)</text>
+</svg>
+<div class="caption">Figure 1. Architecture en cinq couches, des capteurs aux services. Les traitements urgents (alertes de sécurité) restent en périphérie ; seuls des résumés remontent vers la plateforme.</div></figure>
+<p>Les objets publient leurs mesures sur un <b>broker MQTT</b>, protocole léger de publication/abonnement standard de l'IoT. Les sujets (<i>topics</i>) sont hiérarchiques : <code>city/loop/&lt;tronçon&gt;/measure</code>, <code>city/av/&lt;véhicule&gt;/telemetry</code>, <code>city/av/&lt;véhicule&gt;/alert</code>, <code>city/edge/&lt;passerelle&gt;/summary</code>. Les consommateurs s'abonnent avec des jokers (<code>+</code> pour un niveau, <code>#</code> pour tous les suivants). Le projet implémente un broker en mémoire qui respecte ces règles de correspondance et mesure le volume échangé ; un déploiement réel utiliserait Mosquitto ou EMQX sans changer les sujets.</p>
+<p>La <b>passerelle edge</b> du véhicule reçoit la télémétrie à 1 Hz, déclenche localement les alertes de sécurité (temps à collision &lt; 2 s ou décélération &lt; −3 m/s²) et n'envoie à la plateforme qu'un résumé par minute. Sur le scénario avec 25 % de véhicules autonomes, 96 000 messages bruts (8,9 Mo) deviennent 20 résumés (2 535 octets) et 189 alertes (11 350 octets), soit, alertes comprises, une réduction d'un facteur 638, tandis que les alertes sont levées localement, sans aller-retour vers le cloud : c'est ce qui rend la télémétrie de milliers de véhicules supportable en bande passante et en latence.</p>
+
+<h2>4. Simulation du trafic</h2>
+<h3>4.1 Échelle de la ville (macroscopique)</h3>
+<p>Le réseau est une grille de 5 × 5 carrefours à feux reliés par 80 tronçons orientés (300 à 750 m). La ligne et la colonne centrales sont des artères (3 voies, 60 km/h, 55 % de vert) ; les autres rues ont 1 ou 2 voies à 40–50 km/h. Pour chaque tronçon et chaque minute pendant 28 jours :</p>
+<ul>
+<li><b>Demande</b> : profil journalier à deux pointes (8 h et 17 h 30) en semaine, une bosse l'après-midi le week-end, variabilité journalière et fluctuations locales autorégressives.</li>
+<li><b>Capacité</b> : diagramme fondamental de Greenshields (capacité par voie = vitesse libre × densité de blocage / 4), réduite par la part de vert du feu, la pluie (−15 %), les incidents (il reste 25 à 60 % de la capacité) et le débordement des files en aval (<i>spillback</i>).</li>
+<li><b>Files et vitesses</b> : chaque tronçon est une file d'attente ; la vitesse combine le temps de parcours (Greenshields), le retard au feu (formule de Webster) et l'attente dans la file. Les conducteurs évitent les tronçons très chargés (report d'itinéraire).</li>
+<li><b>Capteurs</b> : une boucle par tronçon mesure le comptage (loi de Poisson), le taux d'occupation et la vitesse (bruit de mesure). Comme sur un vrai réseau, 0,5 % des mesures manquent et des capteurs se <b>bloquent</b> pendant 2 à 6 heures (0,33 % des mesures).</li>
+<li><b>Scénario</b> : 6 jours de pluie et 100 incidents, plus fréquents aux heures chargées, d'une durée de 10 à 150 minutes.</li>
+</ul>
+<p>Les 28 jours sont simulés en 11 secondes, puis les 3 225 600 mesures transitent par le broker vers le service d'ingestion (191 s).</p>
+<h3>4.2 Échelle du véhicule (microscopique)</h3>
+<p>Un anneau routier de 1,5 km à une voie accueille 80 véhicules, un dispositif inspiré de l'expérience de Sugiyama et al. (2008), menée avec 22 voitures sur un anneau de 230 m, qui a montré que des embouteillages apparaissent sans aucun obstacle. Chaque véhicule suit le précédent selon l'<b>Intelligent Driver Model</b> (IDM, Treiber et al., 2000). Les conducteurs humains ont un temps de réaction bruité et un style agressif, normal ou prudent (temps inter-véhiculaire, accélération et freinage différents). Les véhicules autonomes n'ont pas de bruit et utilisent un <b>régulateur de distance coopératif</b> qui tient aussi compte du véhicule situé deux places devant (communication V2V). Chaque véhicule publie sa télémétrie à 1 Hz : position, vitesse, accélération, distance radar et temps à collision. Les paramètres des conducteurs humains et la densité ont été <b>ajustés jusqu'à l'apparition d'ondes stop-and-go</b> ; avec les premiers réglages, plus doux, il ne s'en formait presque pas. L'ampleur des gains de la section 9 dépend donc de ces choix.</p>
+<h3>4.3 Carrefour à feux</h3>
+<p>Un carrefour isolé reçoit deux flux en conflit pendant 3 heures de pointe du matin (le flux nord-sud domine la pointe). Trois contrôleurs sont comparés : temps fixe 50/50, temps fixe optimisé (répartition du vert proportionnelle à la demande moyenne, méthode de Webster : 62 % pour le nord-sud) et contrôle <b>adaptatif</b> alimenté par les boucles : le vert est prolongé tant qu'il est utile et donné à la file la plus longue (vert minimal 10 s, maximal 60 s, 4 s de jaune).</p>
+
+<h2>5. Qualité des données capteurs</h2>
+<p>Une valeur manquante se voit ; un capteur <b>bloqué</b>, qui répète sa dernière valeur, ne se voit pas et fausse silencieusement toutes les analyses. Règle de détection : vitesse et comptage strictement constants pendant au moins 15 minutes consécutives (sur des données réelles, une vitesse mesurée ne reste jamais identique au dixième près). Résultat contre la vérité terrain : <b>précision 1,00, rappel 0,98</b>. Les quelques minutes manquées sont le début de chaque panne (les 15 premières minutes, nécessaires pour confirmer). Les valeurs suspectes sont retirées puis interpolées dans le temps (10 minutes au plus).</p>
+
+<h2>6. Analyse exploratoire</h2>
+<figure><img src='../figures/eda.png' style='width:100%'><div class='caption'>Figure 2. Vitesse moyenne par heure (semaine, week-end, pluie), diagramme fondamental mesuré par les boucles et carte de chaleur des 20 tronçons les plus lents à 17 h.</div></figure>
+<p>Le réseau circule à 34,1 km/h la nuit et descend à 24,4 km/h en moyenne à 17 h en semaine ; les artères centrales saturent aux pointes. La pluie réduit la vitesse de pointe de 27,8 à 20,5 km/h. Le nuage débit/occupation reproduit la forme classique du diagramme fondamental : le débit croît avec l'occupation puis s'effondre en congestion.</p>
+<figure><img src='../figures/network.png' style='width:52%'><div class='caption'>Figure 3. Vitesse moyenne à 17 h en semaine sur chaque tronçon (épaisseur = nombre de voies).</div></figure>
+
+<h2>7. Prévision de la vitesse à 15 minutes</h2>
+<p>Pour chaque tronçon, on prédit la vitesse moyenne 15 minutes plus tard à partir des 5 minutes courantes. Le découpage est <b>temporel</b> (jours 1–20 apprentissage, 21–24 validation, 25–28 test) pour ne jamais utiliser le futur. Trois méthodes : la <b>persistance</b> (la vitesse ne change pas), le <b>profil historique</b> (moyenne habituelle du tronçon à cette heure) et un <b>gradient boosting</b> (<code>HistGradientBoostingRegressor</code>) qui combine les vitesses passées (5 à 60 min), l'occupation, le comptage, la tendance, la vitesse des tronçons en aval, le profil historique, l'heure, le type de jour et la pluie.</p>
+<table><tr><th>Période (test)</th><th>Modèle</th><th class='n'>MAE (km/h)</th><th class='n'>RMSE (km/h)</th><th class='n'>MAPE</th></tr><tr><td>Toutes périodes</td><td>Persistance</td><td class='n'>0,98</td><td class='n'>1,62</td><td class='n'>3,6 %</td></tr><tr><td></td><td>Profil historique</td><td class='n'>1,89</td><td class='n'>2,56</td><td class='n'>7,2 %</td></tr><tr><td></td><td>Gradient boosting</td><td class='n'>0,74</td><td class='n'>1,17</td><td class='n'>2,8 %</td></tr><tr><td>Heures de pointe</td><td>Persistance</td><td class='n'>2,14</td><td class='n'>3,80</td><td class='n'>10,5 %</td></tr><tr><td></td><td>Profil historique</td><td class='n'>2,68</td><td class='n'>4,28</td><td class='n'>17,6 %</td></tr><tr><td></td><td>Gradient boosting</td><td class='n'>1,44</td><td class='n'>2,53</td><td class='n'>7,9 %</td></tr><tr><td>Pendant un incident</td><td>Persistance</td><td class='n'>4,96</td><td class='n'>9,78</td><td class='n'>78,1 %</td></tr><tr><td></td><td>Profil historique</td><td class='n'>11,14</td><td class='n'>16,36</td><td class='n'>305,4 %</td></tr><tr><td></td><td>Gradient boosting</td><td class='n'>5,52</td><td class='n'>9,22</td><td class='n'>146,0 %</td></tr></table><div class='caption'>Tableau 3. Prévision de la vitesse à 15 minutes sur les 4 jours de test.</div>
+<figure><img src='../figures/forecast.png' style='width:100%'><div class='caption'>Figure 4. Prévision sur un tronçon pendant deux jours de test, et erreur moyenne selon la période.</div></figure>
+<p>Le gradient boosting est le meilleur en général (0,74 km/h d'erreur moyenne contre 0,98 pour la persistance) et surtout aux heures de pointe (1,44 contre 2,14), là où la prévision est utile : il anticipe la formation et la résorption des files. Le profil historique seul est le moins bon, car il ignore la situation du jour (pluie, incidents). Pendant un incident, en revanche, aucun modèle n'est bon et le gradient boosting fait même légèrement moins bien que la persistance (5,52 contre 4,96 km/h) : un accident est imprévisible par nature. C'est pourquoi la prévision doit être couplée à la détection d'incidents.</p>
+
+<h2>8. Détection automatique d'incidents</h2>
+<p>Un incident réduit la capacité d'un tronçon : la vitesse chute et l'occupation monte par rapport à l'habitude. Deux détecteurs sont comparés : une <b>règle sur résidus</b> (vitesse inférieure au profil habituel de plus de <i>k</i> écarts-types et occupation supérieure à l'habitude, pendant 2 pas de 5 minutes) et un <b>Isolation Forest</b> (détection d'anomalies non supervisée) sur les mêmes résidus. Trois choix de conception se sont révélés décisifs :</p>
+<ul>
+<li><b>Un profil lissé.</b> Le profil habituel calculé case par case ne repose que sur une quinzaine de valeurs et sous-estime la variabilité réelle : il est lissé sur ± 10 minutes.</li>
+<li><b>La différenciation spatiale.</b> Une première version déclenchait 38,5 fausses alarmes par jour sur le test, contre 0,25 en validation : deux des quatre jours de test étaient pluvieux, et la pluie ralentit tout le réseau. Un incident est au contraire local. En retirant à chaque instant l'écart médian de l'ensemble du réseau, on ne garde que ce qui est propre au tronçon, et les fausses alarmes disparaissent presque.</li>
+<li><b>Les incidents impactants.</b> Sur 100 incidents, seuls 32 ont réellement formé une file : un incident de nuit sur une route vide n'a aucun effet mesurable et ne peut pas être vu par des capteurs de trafic. Les deux taux sont rapportés.</li>
+</ul>
+<table><tr><th>Détecteur</th><th>Seuil</th><th class='n'>Incidents impactants détectés</th><th class='n'>Tous incidents détectés</th><th class='n'>Fausses alarmes / jour</th></tr><tr><td>Règle résidus</td><td>2.5</td><td class='n'>6/6</td><td class='n'>8/20</td><td class='n'>0,25</td></tr><tr><td>Règle résidus</td><td>3.0</td><td class='n'>6/6</td><td class='n'>8/20</td><td class='n'>0,25</td></tr><tr><td>Règle résidus</td><td>3.5</td><td class='n'>5/6</td><td class='n'>7/20</td><td class='n'>0,25</td></tr><tr><td>Règle résidus</td><td>4.0</td><td class='n'>5/6</td><td class='n'>7/20</td><td class='n'>0,25</td></tr><tr><td>Règle résidus</td><td>4.5</td><td class='n'>5/6</td><td class='n'>7/20</td><td class='n'>0,25</td></tr><tr><td>Isolation Forest</td><td>0.995</td><td class='n'>5/6</td><td class='n'>6/20</td><td class='n'>6,50</td></tr><tr><td>Isolation Forest</td><td>0.998</td><td class='n'>4/6</td><td class='n'>4/20</td><td class='n'>3,25</td></tr><tr><td>Isolation Forest</td><td>0.999</td><td class='n'>4/6</td><td class='n'>4/20</td><td class='n'>2,50</td></tr><tr><td>Isolation Forest</td><td>0.9995</td><td class='n'>4/6</td><td class='n'>4/20</td><td class='n'>1,25</td></tr></table><div class='caption'>Tableau 4. Réglage des détecteurs sur les 4 jours de validation.</div>
+<table><tr><th>Détecteur (seuil retenu)</th><th class='n'>Impactants détectés</th><th class='n'>Tous détectés</th><th class='n'>Délai médian</th><th class='n'>Fausses alarmes / jour</th></tr><tr><td>Règle résidus (k = 2.5)</td><td class='n'>5/5</td><td class='n'>5/8</td><td class='n'>5,0 min</td><td class='n'>1,50</td></tr><tr><td>Isolation Forest (q = 0.9995)</td><td class='n'>4/5</td><td class='n'>4/8</td><td class='n'>5,5 min</td><td class='n'>1,00</td></tr></table><div class='caption'>Tableau 5. Détection d'incidents sur les 4 jours de test. Les seuils viennent de la validation, mais la différenciation spatiale a été ajoutée après examen des fausses alarmes de ces mêmes jours : ces résultats sont donc optimistes.</div>
+<figure><img src='../figures/incident.png' style='width:80%'><div class='caption'>Figure 5. Exemple d'incident détecté sur le jeu de test : la vitesse s'effondre à l'intérieur de la période d'incident, les alarmes se déclenchent en quelques minutes.</div></figure>
+<p>Sur le test, la règle sur résidus détecte <b>5/5 incidents impactants</b>, avec un délai médian de 5 minutes et 1,5 fausse alarme par jour pour tout le réseau. L'Isolation Forest est un peu moins sensible (4/5) avec 1,0 fausse alarme par jour. Ces chiffres reposent sur peu d'incidents de test et restent indicatifs ; la tendance est cependant nette et cohérente entre validation et test.</p>
+
+<h2>9. Impact des véhicules autonomes</h2>
+<table><tr><th>Véhicules autonomes</th><th class='n'>Vitesse moyenne (km/h)</th><th class='n'>Temps à l'arrêt</th><th class='n'>Freinages brusques / véh / h</th><th class='n'>TTC < 2 s</th><th class='n'>Débit (véh/h)</th></tr><tr><td>0 %</td><td class='n'>15,9</td><td class='n'>32 %</td><td class='n'>0,90</td><td class='n'>0,44 %</td><td class='n'>849</td></tr><tr><td>10 %</td><td class='n'>16,9</td><td class='n'>27 %</td><td class='n'>0,75</td><td class='n'>0,36 %</td><td class='n'>898</td></tr><tr><td>25 %</td><td class='n'>18,2</td><td class='n'>30 %</td><td class='n'>0,44</td><td class='n'>0,18 %</td><td class='n'>968</td></tr><tr><td>50 %</td><td class='n'>22,0</td><td class='n'>18 %</td><td class='n'>0,15</td><td class='n'>0,06 %</td><td class='n'>1 172</td></tr><tr><td>75 %</td><td class='n'>27,2</td><td class='n'>5 %</td><td class='n'>0,01</td><td class='n'>0,00 %</td><td class='n'>1 451</td></tr><tr><td>100 %</td><td class='n'>33,5</td><td class='n'>0 %</td><td class='n'>0,00</td><td class='n'>0,00 %</td><td class='n'>1 783</td></tr></table><div class='caption'>Tableau 6. Indicateurs sur l'anneau routier (moyenne de 3 simulations par scénario, 80 véhicules sur 1,5 km).</div>
+<figure><img src='../figures/av_timespace.png' style='width:100%'><div class='caption'>Figure 6. Diagrammes espace-temps sur l’anneau : chaque point est un véhicule ; les bandes rouges sont des ondes stop-and-go qui remontent le trafic.</div></figure>
+<figure><img src='../figures/av_kpis.png' style='width:100%'><div class='caption'>Figure 7. Indicateurs selon la part de véhicules autonomes (moyenne et écart type sur 3 simulations).</div></figure>
+<p>Avec des conducteurs humains seuls, de petites hésitations s'amplifient en ondes stop-and-go : les véhicules sont à l'arrêt 32 % du temps et roulent en moyenne à 15,9 km/h. Les freinages brusques diminuent dès 10 % de véhicules autonomes, mais l'effet sur les arrêts reste faible et variable jusqu'à 25 % (entre 30 % et 32 % du temps à l'arrêt) : quelques véhicules isolés ne suffisent pas à casser une onde déjà formée. L'effet devient net au-delà : à 50 %, le temps à l'arrêt tombe à 18 %, les freinages brusques sont divisés par 6 et le débit passe de 849 à 1 172 véh/h ; à 100 %, les ondes disparaissent et le débit atteint 1 783 véh/h. Ce résultat rejoint l'expérience réelle de Stern et al. (2018), où un seul véhicule autonome bien réglé a suffi à dissiper les ondes d'un anneau de 22 voitures. La sécurité s'améliore en même temps : les situations où le temps à collision passe sous 2 secondes deviennent rares.</p>
+
+<h2>10. Profils de conduite</h2>
+<p>À partir de la seule télémétrie, sept indicateurs sont calculés pour chaque conducteur humain (vitesse moyenne et 90<sup>e</sup> centile, variabilité et pics d'accélération, taux de freinages brusques, temps inter-véhiculaire médian, temps à collision minimal), puis regroupés par K-means. Le score de silhouette est comparable pour 2 et 3 groupes (0,39 et 0,39) ; k = 3 est retenu car il correspond aux trois styles du simulateur.</p>
+<table><tr><th>Groupe trouvé</th><th class='n'>aggressive</th><th class='n'>cautious</th><th class='n'>normal</th></tr><tr><td>Groupe 0</td><td class='n'>0</td><td class='n'>114</td><td class='n'>0</td></tr><tr><td>Groupe 1</td><td class='n'>107</td><td class='n'>0</td><td class='n'>1</td></tr><tr><td>Groupe 2</td><td class='n'>1</td><td class='n'>0</td><td class='n'>257</td></tr></table><div class='caption'>Tableau 8. Groupes K-means (k = 3) contre le vrai style des 480 conducteurs humains.</div>
+<figure><img src='../figures/clustering.png' style='width:90%'><div class='caption'>Figure 8. Choix du nombre de groupes et groupes trouvés dans le plan temps inter-véhiculaire / variabilité de l’accélération.</div></figure>
+<p>Les groupes retrouvent presque parfaitement les vrais styles (indice de Rand ajusté = 0,99). Le temps inter-véhiculaire est l'indicateur le plus discriminant. Sur des données réelles, les styles sont moins tranchés et l'accord serait plus faible, mais la méthode montre qu'une flotte peut identifier les conduites à risque sans capteur supplémentaire (assurance au kilométrage, formation des chauffeurs).</p>
+
+<h2>11. Feux adaptatifs</h2>
+<table><tr><th>Contrôleur</th><th class='n'>Retard moyen (s/véh)</th><th class='n'>Écart type</th><th class='n'>File max. nord-sud</th><th class='n'>File max. est-ouest</th></tr><tr><td>Fixe 50/50</td><td class='n'>256,3</td><td class='n'>26,4</td><td class='n'>230</td><td class='n'>13</td></tr><tr><td>Fixe optimisé (Webster)</td><td class='n'>58,4</td><td class='n'>16,3</td><td class='n'>76</td><td class='n'>21</td></tr><tr class=best><td>Adaptatif (capteurs)</td><td class='n'>38,4</td><td class='n'>10,0</td><td class='n'>40</td><td class='n'>33</td></tr></table><div class='caption'>Tableau 7. Feux tricolores : 3 heures de pointe, 10 simulations par contrôleur.</div>
+<figure><img src='../figures/signals.png' style='width:100%'><div class='caption'>Figure 9. Retard moyen par contrôleur et nombre de véhicules en attente pendant la pointe.</div></figure>
+<p>Le plan fixe 50/50 est saturé à la pointe : la file nord-sud dépasse 200 véhicules. Un plan fixe bien réglé fait nettement mieux, et c'est la comparaison honnête. Le contrôleur adaptatif réduit encore le retard moyen de 58,4 à 38,4 secondes par véhicule, soit <b>34 % de moins</b>, et la file maximale nord-sud de moitié, sans infrastructure lourde : il suffit des boucles déjà en place et d'une logique simple dans la passerelle du carrefour.</p>
+
+<h2>12. Applicabilité : impact, passage à l'échelle, potentiel</h2>
+<ul>
+<li><b>Impact réel.</b> Détecter un incident en 5 à 10 minutes plutôt qu'à l'appel d'un témoin accélère les secours et l'information des usagers ; moins de stop-and-go signifie moins d'accidents par l'arrière, de consommation et d'émissions ; des feux adaptatifs réduisent les temps perdus aux carrefours.</li>
+<li><b>Passage à l'échelle.</b> Le traitement en périphérie divise le volume transmis par plus de 600 ; MQTT et ses sujets hiérarchiques se répartissent naturellement entre plusieurs brokers ; les analyses par tronçon se parallélisent ; 28 jours de mesures de 80 tronçons tiennent dans 13 Mo en Parquet.</li>
+<li><b>Potentiel commercial.</b> Plateformes de gestion du trafic pour les villes, services de données pour les constructeurs et les applications de navigation, assurance basée sur le comportement, optimisation de flottes (taxis, livraisons, navettes autonomes).</li>
+</ul>
+
+<h2>13. Limites et perspectives</h2>
+<ul>
+<li><b>Données simulées.</b> Les modèles reproduisent les phénomènes connus (diagramme fondamental, files, ondes stop-and-go) mais pas toute la complexité réelle ; les performances seraient plus faibles sur des données de terrain. Étape suivante : valider sur des données ouvertes (PeMS en Californie, highD/NGSIM pour les trajectoires).</li>
+<li><b>Simplifications.</b> Réseau en grille, un seul anneau pour la microsimulation, un carrefour isolé ; pas de changement de voie ni de piétons. Un simulateur comme SUMO permettrait de lever ces limites.</li>
+<li><b>Test non totalement indépendant.</b> La différenciation spatiale a été conçue après avoir vu les erreurs des jours de test. Une évaluation sur un nouveau scénario simulé (autre graine), détecteur figé, reste à faire.</li>
+<li><b>Peu d'incidents de test.</b> Les taux de détection reposent sur quelques incidents ; une campagne plus longue réduirait l'incertitude.</li>
+<li><b>Sécurité et vie privée.</b> La télémétrie des véhicules est une donnée personnelle (RGPD) : agrégation en périphérie, pseudonymisation et chiffrement TLS des échanges MQTT sont indispensables.</li>
+<li><b>Perspectives.</b> Prévision spatio-temporelle par réseaux de graphes, apprentissage par renforcement pour coordonner plusieurs carrefours, fusion caméra/LiDAR pour la détection d'incidents, et déploiement réel du broker (Mosquitto) avec des capteurs physiques.</li>
+</ul>
+
+<h2 class="pb">Annexe : organisation du code</h2>
+<table><tr><th>Fichier</th><th>Rôle</th></tr>
+<tr><td><code>src/trafficsim/network.py</code></td><td>Réseau en grille, capacités (Greenshields), feux</td></tr>
+<tr><td><code>src/trafficsim/macro.py</code></td><td>Simulation de la ville à la minute, incidents, météo, modèle de boucle et pannes de capteurs</td></tr>
+<tr><td><code>src/trafficsim/micro.py</code></td><td>Anneau routier, modèle IDM, régulateur coopératif des véhicules autonomes, télémétrie, indicateurs</td></tr>
+<tr><td><code>src/trafficsim/broker.py</code></td><td>Broker de type MQTT (sujets, jokers), passerelle edge (alertes, résumés)</td></tr>
+<tr><td><code>src/trafficsim/signals.py</code></td><td>Carrefour : contrôleurs à temps fixe et adaptatif</td></tr>
+<tr><td><code>scripts/run_simulation.py</code></td><td>Génère toutes les données et les fait transiter par le broker</td></tr>
+<tr><td><code>analyse_trafic.ipynb</code></td><td>Toutes les analyses de ce rapport (exécuté, avec sorties)</td></tr>
+<tr><td><code>dashboard.py</code></td><td>Tableau de bord Streamlit de supervision</td></tr></table>
+<p>Exécution : <code>python scripts/run_simulation.py</code> (≈ 4 min), puis exécution du notebook, puis <code>streamlit run dashboard.py</code>. Toutes les simulations utilisent des graines fixes et se reproduisent à l'identique.</p>
+</body></html>
